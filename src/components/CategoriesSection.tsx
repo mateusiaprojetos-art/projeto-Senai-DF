@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Sparkles, ArrowRight, CheckCircle2, ChevronRight, Layers, ExternalLink, Activity } from 'lucide-react';
+import { Layers } from 'lucide-react';
 import { PROGRAM_CATEGORIES } from '../data/roboticsData';
 import { ProgramCategory } from '../types';
 import { CategoryModal } from './CategoryModal';
@@ -187,11 +187,20 @@ export const CategoriesSection: React.FC = () => {
                 ref={(el) => (cardRefs.current[index] = el)}
                 data-card-index={index}
                 id={`category-card-${category.id}`}
-                className={`category-card bg-white border ${
+                role="button"
+                tabIndex={0}
+                onClick={() => setSelectedCategory(category)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setSelectedCategory(category);
+                  }
+                }}
+                className={`category-card bg-white border cursor-pointer select-none ${
                   isFrc
-                    ? 'border-[#ed1c24] shadow-md hover:shadow-xl'
-                    : 'border-[#c9ddec] hover:border-[#0066b3] shadow-xs hover:shadow-md'
-                } rounded-2xl flex flex-col justify-between overflow-hidden group relative transition-all duration-300 ${
+                    ? 'border-[#ed1c24] shadow-md hover:shadow-xl hover:-translate-y-1'
+                    : 'border-[#c9ddec] hover:border-[#0066b3] shadow-xs hover:shadow-md hover:-translate-y-1'
+                } rounded-2xl flex flex-col justify-between overflow-hidden group relative transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f5b700] ${
                   hasEnteredView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'
                 }`}
                 style={{
@@ -255,7 +264,7 @@ export const CategoriesSection: React.FC = () => {
                         {category.highlights.map((highlight, idx) => (
                           <span
                             key={idx}
-                            className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#e2edf7] text-[#003b71] border border-[#c9ddec] hover:bg-[#d5e6f5] transition-colors"
+                            className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#e2edf7] text-[#003b71] border border-[#c9ddec] group-hover:border-[#0066b3]/30 transition-colors"
                           >
                             <span className={`w-2 h-2 rounded-full ${isFrc ? 'bg-[#ed1c24]' : 'bg-[#0066b3]'}`} />
                             {highlight}
@@ -263,23 +272,6 @@ export const CategoriesSection: React.FC = () => {
                         ))}
                       </div>
                     </div>
-                  </div>
-
-                  {/* Action Button */}
-                  <div className="pt-5 border-t border-[#c9ddec]">
-                    <button
-                      id={`btn-entenda-${category.id}`}
-                      type="button"
-                      onClick={() => setSelectedCategory(category)}
-                      className={`w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all duration-180 cursor-pointer shadow-sm hover:shadow ${
-                        isFrc
-                          ? 'primary-button'
-                          : 'secondary-button'
-                      } active:translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f5b700]`}
-                    >
-                      <span>Ver Detalhes do Programa</span>
-                      <ChevronRight className="w-4 h-4 text-white group-hover:translate-x-1.5 transition-transform duration-180" />
-                    </button>
                   </div>
                 </div>
 

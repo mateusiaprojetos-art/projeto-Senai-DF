@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import robotLabImage from '../assets/images/robot_mascot_lab_1787841216555.jpg';
 import {
   ArrowDown,
   Sparkles,
@@ -275,16 +276,16 @@ export const Hero: React.FC = () => {
               </div>
 
               {/* Central Image Showcase with Sensor Line */}
-              <div className="relative h-36 sm:h-44 lg:h-44 rounded-xl overflow-hidden bg-slate-100 border border-[#c9ddec] group shadow-inner">
+              <div className="relative h-44 sm:h-52 lg:h-52 rounded-xl overflow-hidden bg-slate-900 border border-[#c9ddec] group shadow-inner">
                 <img
-                  src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80"
-                  alt="Engenharia de precisão no robô do SENAI-DF"
+                  src={robotLabImage}
+                  alt="Bit - Robô Mascote em laboratório de engenharia do SENAI-DF"
                   className={`w-full h-full object-cover group-hover:scale-105 transition-all duration-700 ${
                     initPhase >= 1 ? 'opacity-95' : 'opacity-0 scale-98'
                   }`}
                   referrerPolicy="no-referrer"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#003b71]/80 via-transparent to-black/20" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#003b71]/90 via-transparent to-black/30" />
 
                 {/* Linha de Sensor */}
                 {showSensorLine && initPhase >= 2 && (
