@@ -1,0 +1,6 @@
+{
+  "name": "Robótica Educacional SENAI-DF | Equipes FIRST",
+  "description": "Site institucional das equipes de robótica Federal Force (FRC #10466) e Robot’s District (FRC #9484) e dos programas educacionais da FIRST vinculados ao SENAI-DF e Sistema Fibra em Taguatinga.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

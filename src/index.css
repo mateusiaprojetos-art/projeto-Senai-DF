@@ -1,0 +1,217 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* Fundos com Tema Azul Suave */
+    --first-white: #ffffff;
+    --first-background: #edf4fa;
+    --first-surface: #e2edf7;
+    --first-soft-blue: #f0f6fb;
+    --first-soft-blue-hover: #dbe9f6;
+    --first-soft-blue-subtle: #e6f0f9;
+
+    /* Identidade institucional */
+    --first-blue: #0066b3;
+    --first-blue-dark: #003b71;
+    --first-blue-light: #00a3e0;
+    --first-red: #ed1c24;
+
+    /* Textos e estrutura */
+    --first-text: #17212b;
+    --first-text-secondary: #4a5c6d;
+    --first-border: #c9ddec;
+    --first-border-subtle: #dbe8f3;
+
+    /* Estados interativos */
+    --first-blue-hover: #005493;
+    --first-red-hover: #c9141c;
+    --first-focus: #f5b700;
+
+    /* Tema temporário da temporada 2026–2027: BIOCORE / CANOPY */
+    --biocore-green-dark: #1b4535;
+    --biocore-green: #3d7348;
+    --biocore-lime: #9ec254;
+    --biocore-earth: #b07036;
+    --biocore-cream: #e6f0f7;
+    --biocore-blue: #2d7799;
+
+    /* Motion easing */
+    --motion-fast: 180ms;
+    --motion-normal: 350ms;
+    --motion-section: 600ms;
+    --motion-hero: 1200ms;
+    --motion-easing: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  body {
+    background-color: var(--first-background);
+    color: var(--first-text);
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  header {
+    background: rgba(237, 244, 250, 0.9);
+    border-bottom: 1px solid var(--first-border);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--first-blue-dark);
+  }
+}
+
+/* 70% Soft Blue System, 20% Blue, 5% Red, 5% Borders */
+.section-secondary {
+  background-color: var(--first-background);
+}
+
+.section-surface {
+  background-color: var(--first-surface);
+}
+
+.primary-button {
+  background-color: var(--first-red);
+  color: #ffffff;
+  transition: all 180ms ease;
+}
+
+.primary-button:hover {
+  background-color: var(--first-red-hover);
+}
+
+.secondary-button {
+  background-color: var(--first-blue);
+  color: #ffffff;
+  transition: all 180ms ease;
+}
+
+.secondary-button:hover {
+  background-color: var(--first-blue-hover);
+}
+
+.card {
+  background-color: var(--first-white);
+  border: 1px solid var(--first-border);
+}
+
+/* Mandatory Accessibility: Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* FIRST Inspires Soft Blue Technical Blueprint Grid Pattern */
+.first-grid-pattern {
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(0, 102, 179, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 102, 179, 0.07) 1px, transparent 1px);
+}
+
+/* Category Card Interactions */
+.category-card {
+  transition:
+    transform 220ms var(--motion-easing),
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+.category-card:hover {
+  transform: translateY(-4px);
+}
+.category-card:hover img {
+  transform: scale(1.03);
+}
+
+/* Team Card Hover */
+.team-card img {
+  filter: saturate(0.95);
+  transition:
+    filter 300ms ease,
+    transform 300ms var(--motion-easing);
+}
+.team-card:hover img,
+.team-card:focus-within img {
+  filter: saturate(1.05);
+  transform: scale(1.02);
+}
+
+/* Sensor Sweep Line Animation */
+@keyframes sensor-sweep {
+  0% {
+    left: -10%;
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    left: 110%;
+    opacity: 0;
+  }
+}
+
+.animate-sensor-sweep {
+  animation: sensor-sweep 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Mechanical Gate Entrance Animation */
+@keyframes mechanical-gate-left {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0.8;
+  }
+  60% {
+    transform: translateX(0);
+    opacity: 0.9;
+  }
+  80% {
+    transform: translateX(0);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+}
+
+@keyframes mechanical-gate-right {
+  0% {
+    transform: translateX(100%);
+    opacity: 0.8;
+  }
+  60% {
+    transform: translateX(0);
+    opacity: 0.9;
+  }
+  80% {
+    transform: translateX(0);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+.animate-gate-left {
+  animation: mechanical-gate-left 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-gate-right {
+  animation: mechanical-gate-right 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+
+
+
